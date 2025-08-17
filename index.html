@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>متجري</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      direction: rtl;
+      background: #f9f9f9;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+    }
+    form {
+      background: #fff;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    form input, form textarea, form button {
+      display: block;
+      width: 100%;
+      margin: 8px 0;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+    }
+    form button {
+      background: #28a745;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+    }
+    .product {
+      background: #fff;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .product img, .product video {
+      max-width: 100%;
+      margin-top: 10px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h1>📦 إدارة منتجاتي</h1>
+  
+  <form id="productForm">
+    <input type="text" id="name" placeholder="اسم المنتج" required>
+    <input type="number" id="price" placeholder="سعر المنتج" required>
+    <input type="url" id="image" placeholder="رابط صورة المنتج">
+    <input type="url" id="video" placeholder="رابط فيديو المنتج">
+    <textarea id="place" placeholder="مكان المنتج أو وصفه"></textarea>
+    <button type="submit">➕ إضافة المنتج</button>
+  </form>
+
+  <div id="products"></div>
+
+  <script>
+    const form = document.getElementById("productForm");
+    const productsDiv = document.getElementById("products");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value;
+      const price = document.getElementById("price").value;
+      const image = document.getElementById("image").value;
+      const video = document.getElementById("video").value;
+      const place = document.getElementById("place").value;
+
+      const product = document.createElement("div");
+      product.classList.add("product");
+      product.innerHTML = `
+        <h2>${name}</h2>
+        <p>السعر: ${price} جنيه</p>
+        <p>الوصف/المكان: ${place}</p>
+        ${image ? `<img src="${image}" alt="صورة ${name}">` : ""}
+        ${video ? `<video controls src="${video}"></video>` : ""}
+      `;
+
+      productsDiv.appendChild(product);
+      form.reset();
+    });
+  </script>
+</body>
+</html>
